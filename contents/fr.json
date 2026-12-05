@@ -1,16 +1,16 @@
 {
     "about": {
-        "intro": "I am **Moujtahid Adam**, a future *software engineer* specializing in **Data and Artificial Intelligence**.",
-        "description": "I build useful digital experiences with a focus on **data**, automation, and intelligent products. Curious and driven, I turn every new skill into a practical project.",
-        "full": "Hi, I am **Moujtahid Adam**, a future software engineer specializing in **Data and Artificial Intelligence**.\n\nI build modern web applications while developing my expertise in data science, machine learning, and intelligent systems. My goal is to create reliable, clear, and useful solutions that turn data into better decisions.\n\nI learn by building: understanding a problem, experimenting with a technology, and delivering a sustainable solution. I am especially interested in Python, SQL, data visualization, APIs, and applied AI."
+        "intro": "Je suis **Moujtahid Adam**, étudiant en quatrième année d’ingénierie informatique et réseaux à l’EMSI. Je vais me spécialiser en **cybersécurité**.",
+        "description": "Je suis en **quatrième année à l’EMSI**, en ingénierie informatique et réseaux. Ma prochaine étape est la spécialisation en cybersécurité.",
+        "full": "Je suis en quatrième année d’ingénierie informatique et réseaux à l’EMSI. Je vais me spécialiser en cybersécurité pour devenir ingénieur et travailler sur la protection des réseaux, des systèmes et des applications web.\n\nJe construis mes bases en Linux, en réseaux et en développement web. Mes projets logiciels m’ont permis de travailler sur l’authentification et la gestion des accès par rôle. J’apprends à appliquer ces notions à la sécurité des systèmes et des applications."
     },
     "manifesto": [
-        "DATA-DRIVEN THINKING",
-        "INTELLIGENT SYSTEMS",
-        "CLEAN ARCHITECTURE",
-        "CONTINUOUS LEARNING",
-        "USEFUL AUTOMATION",
-        "RESPONSIBLE AI"
+        "SÉCURITÉ DES RÉSEAUX",
+        "SYSTÈMES LINUX",
+        "CONTRÔLE D’ACCÈS",
+        "SÉCURITÉ WEB",
+        "DÉVELOPPEMENT SÉCURISÉ",
+        "APPRENTISSAGE CONTINU"
     ],
     "projects": [
         {
@@ -92,77 +92,74 @@
         {
             "id": "01",
             "year": "2023",
-            "title": "BACCALAUREATE",
-            "subtitle": "Physical Sciences",
-            "description": "Earned my Baccalaureate in Physical Sciences, building a strong foundation in mathematics, physics, analytical thinking, and problem solving.",
+            "title": "BACCALAURÉAT",
+            "subtitle": "Sciences physiques",
+            "description": "J’ai obtenu mon baccalauréat en sciences physiques et développé mes bases en mathématiques, en physique et en résolution de problèmes.",
             "stack": [
-                "PHYSICS",
-                "MATHEMATICS",
-                "SCIENCE"
+                "PHYSIQUE",
+                "MATHÉMATIQUES",
+                "SCIENCES"
             ]
         },
         {
             "id": "02",
             "year": "2023",
-            "title": "JOINED EMSI",
-            "subtitle": "Computer Engineering & Networks",
-            "description": "Began my engineering journey at EMSI, focusing on computer science, software development, networking, systems, databases, and core engineering principles.",
+            "title": "ENTRÉE À L’EMSI",
+            "subtitle": "Informatique et réseaux",
+            "description": "J’ai commencé ma formation d’ingénieur à l’EMSI, avec des cours d’informatique, de développement logiciel, de systèmes et de réseaux.",
             "stack": [
-                "COMPUTER SCIENCE",
-                "NETWORKS",
-                "PROGRAMMING"
+                "INFORMATIQUE",
+                "RÉSEAUX",
+                "PROGRAMMATION"
             ]
         },
         {
             "id": "03",
-            "year": "2023 — PRESENT",
-            "title": "ENGINEERING STUDIES",
-            "subtitle": "EMSI",
-            "description": "Continuing my engineering studies while strengthening my foundations in algorithms, programming, software development, databases, Linux environments, and computer systems.",
+            "year": "DEPUIS 2023",
+            "title": "ÉTUDES D’INGÉNIEUR",
+            "subtitle": "EMSI · Quatrième année",
+            "description": "Je suis en quatrième année d’ingénierie informatique et réseaux à l’EMSI. J’y consolide les bases en systèmes, réseaux et développement nécessaires à ma future spécialisation en cybersécurité.",
             "stack": [
-                "C",
-                "PYTHON",
+                "RÉSEAUX",
                 "LINUX",
-                "SQL",
-                "GIT"
+                "DÉVELOPPEMENT LOGICIEL"
             ]
         },
         {
             "id": "04",
-            "year": "THIRD YEAR",
-            "title": "SOFTWARE DEVELOPMENT INTERNSHIP",
-            "subtitle": "IRMA Services — 1 Month",
-            "description": "Completed a one-month internship at IRMA Services, gaining practical experience in a professional software development environment and applying academic knowledge to real-world projects.",
+            "year": "TROISIÈME ANNÉE",
+            "title": "STAGE EN DÉVELOPPEMENT LOGICIEL",
+            "subtitle": "IRMA Services · 1 mois",
+            "description": "J’ai effectué un stage d’un mois chez IRMA Services et appliqué mes acquis au sein d’une équipe de développement.",
             "stack": [
-                "SOFTWARE DEVELOPMENT",
-                "TEAMWORK",
-                "PROBLEM SOLVING"
+                "DÉVELOPPEMENT LOGICIEL",
+                "TRAVAIL EN ÉQUIPE",
+                "RÉSOLUTION DE PROBLÈMES"
             ]
         },
         {
             "id": "05",
-            "year": "CURRENT PATH",
-            "title": "BIG DATA & AI",
-            "subtitle": "Specialization",
-            "description": "Currently developing deeper expertise in Big Data and Artificial Intelligence, with a focus on data processing, databases, analytics, intelligent systems, and scalable software solutions.",
+            "year": "AUJOURD’HUI",
+            "title": "PRÉPARATION À LA CYBERSÉCURITÉ",
+            "subtitle": "Réseaux, systèmes et sécurité web",
+            "description": "J’apprends comment les permissions Linux, les protocoles réseau et l’authentification web contribuent à protéger les systèmes et les applications.",
             "stack": [
-                "PYTHON",
-                "SQL",
-                "BIG DATA",
-                "AI"
+                "PERMISSIONS LINUX",
+                "TCP/IP",
+                "HTTPS",
+                "CONTRÔLE D’ACCÈS"
             ]
         },
         {
             "id": "06",
-            "year": "CAREER GOAL",
-            "title": "SOFTWARE ENGINEER",
-            "subtitle": "Software × Data × AI",
-            "description": "My goal is to become a Software Engineer capable of designing robust and scalable applications while combining strong software engineering principles with expertise in Big Data and Artificial Intelligence.",
+            "year": "OBJECTIF PROFESSIONNEL",
+            "title": "INGÉNIEUR EN CYBERSÉCURITÉ",
+            "subtitle": "Spécialisation en cybersécurité",
+            "description": "Je vais me spécialiser en cybersécurité pour devenir ingénieur et travailler sur la protection des réseaux, des systèmes et des applications.",
             "stack": [
-                "SOFTWARE ENGINEERING",
-                "DATA ENGINEERING",
-                "BIG DATA",
-                "ARTIFICIAL INTELLIGENCE"
+                "SÉCURITÉ DES RÉSEAUX",
+                "SÉCURITÉ DES SYSTÈMES",
+                "SÉCURITÉ APPLICATIVE"
             ]
         }
     ]

@@ -22,12 +22,12 @@
     "frontendStack": "Développement frontend",
     "backendStack": "Backend & APIs",
     "databaseStack": "Données & bases de données",
-    "toolsStack": "Outils & infrastructure",
+    "toolsStack": "Systèmes, réseaux et outils",
     "projectsIntro": "A selection of projects and experiments around **software**, **data**, and **AI**.",
     "projectsScrollText": "Scroll to explore",
     "projectsEndText": "End",
-    "roadmapDescription": "Une chronologie de mon parcours en ingénierie, développement logiciel, Big Data et intelligence artificielle.",
-    "contactIntroText": "Une idée en Data/IA ou une collaboration ? Parlons-en.",
+    "roadmapDescription": "Mon parcours d’ingénieur à l’EMSI et les étapes qui me préparent à travailler en cybersécurité.",
+    "contactIntroText": "Je suis ouvert aux stages et aux projets en cybersécurité, en réseaux et en systèmes.",
     "sendEmail": "Envoyer un email",
     "directLine": "Contact direct",
     "allRightsReserved": "Tous droits réservés.",
@@ -42,5 +42,17 @@
         "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
         "goHome": "Back to Home"
     },
-    "programmingStack": "Langages de programmation"
+    "programmingStack": "Langages de programmation",
+    "specialty": "Futur ingénieur en cybersécurité",
+    "metadata": {
+        "title": "Moujtahid Adam — Futur ingénieur en cybersécurité",
+        "description": "Étudiant en quatrième année d’ingénierie informatique et réseaux à l’EMSI, je prépare ma spécialisation en cybersécurité des réseaux, des systèmes et des applications web."
+    },
+    "skillLabels": {
+        "linuxPermissions": "Permissions Linux",
+        "networkProtocols": "TCP/IP et DNS",
+        "webProtocols": "HTTP et HTTPS",
+        "accessControl": "Authentification et contrôle d’accès"
+    },
+    "profileFocus": "Cybersécurité"
 }

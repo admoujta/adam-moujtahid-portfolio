@@ -2,8 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/providers/language-provider";
 
 export function HangingProfile() {
+  const { dict } = useLanguage();
   const boxRef = useRef<HTMLDivElement>(null);
   const ropeRef = useRef<SVGLineElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -167,14 +169,14 @@ export function HangingProfile() {
         }}
       >
         <div className="w-20 h-20 rounded-full overflow-hidden border border-foreground/20 mb-3 bg-foreground/5 flex items-center justify-center pointer-events-none group-hover:border-foreground/40 transition-colors duration-300">
-          <Image src="/moujtahid-profile.png" alt="Moujtahid Adam" width={80} height={80} className="w-full h-full object-cover" />
+          <Image src="/profile/adam-moujtahid-portrait.webp" alt="Moujtahid Adam" width={80} height={80} className="w-full h-full object-cover" />
         </div>
         <div className="flex flex-col items-center gap-1 pointer-events-none">
           <span className="text-xs font-bold tracking-[0.2em] text-foreground/80">
             MOUJTAHID ADAM
           </span>
           <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
-            Data & IA
+            {dict.profileFocus}
           </span>
         </div>
 

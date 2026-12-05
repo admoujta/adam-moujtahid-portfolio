@@ -10,10 +10,13 @@ import { isValidLocale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
 import { getDictionary, getContents, getSharedData } from "@/lib/loaders";
 
-export const metadata: Metadata = {
-  title: "Moujtahid Adam — Data & IA",
-  description: "Portfolio de Moujtahid Adam, futur ingénieur logiciel spécialisé en Data et Intelligence Artificielle.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) notFound();
+
+  const dictionary = await getDictionary(lang);
+  return dictionary.metadata;
+}
 
 export function generateStaticParams() {
   return [{ lang: 'en' }, { lang: 'fr' }];

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Globe, LockKeyhole, Network, Terminal, type LucideIcon } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import {
@@ -10,15 +11,39 @@ import {
 } from "@/components/ui/hover-card";
 import type { StackItem } from "@/types/stack";
 
+type Skill = Omit<StackItem, "icon"> & { icon: string | LucideIcon };
+
+function SkillIcon({ icon: Icon, size }: { icon: Skill["icon"]; size: number }) {
+    if (typeof Icon === "string") {
+        return <Image src={Icon} alt="" width={size} height={size} unoptimized={Icon.endsWith(".svg")} />;
+    }
+
+    return <Icon size={size} className="text-primary" aria-hidden="true" />;
+}
+
 export default function Stack() {
     const { content, dict } = useLanguage();
 
-    const categories = [
-        { title: dict.frontendStack, items: content.stack?.frontend || [] },
-        { title: dict.backendStack, items: content.stack?.backend || [] },
-        { title: dict.databaseStack, items: content.stack?.database || [] },
-        { title: dict.toolsStack, items: content.stack?.tools || [] },
-        { title: dict.programmingStack, items: content.stack?.programming || [] },
+    const categories: { title: string; items: Skill[] }[] = [
+        {
+            title: dict.toolsStack,
+            items: [
+                { name: dict.skillLabels.networkProtocols, icon: Network },
+                { name: dict.skillLabels.linuxPermissions, icon: Terminal },
+                ...content.stack.tools,
+            ],
+        },
+        {
+            title: dict.backendStack,
+            items: [
+                { name: dict.skillLabels.webProtocols, icon: Globe },
+                { name: dict.skillLabels.accessControl, icon: LockKeyhole },
+                ...content.stack.backend,
+            ],
+        },
+        { title: dict.frontendStack, items: content.stack.frontend },
+        { title: dict.databaseStack, items: content.stack.database },
+        { title: dict.programmingStack, items: content.stack.programming },
     ];
 
     return (
@@ -49,12 +74,12 @@ export default function Stack() {
                                 </div>
 
                                 <div className="flex items-center gap-6 flex-wrap mb-6">
-                                    {category.items.map((item: StackItem) => (
+                                    {category.items.map((item) => (
                                         <HoverCard key={item.name} openDelay={50} closeDelay={50}>
                                             <HoverCardTrigger asChild>
                                                 <div className="group flex items-center gap-3 py-2.5 px-1 shrink-0 cursor-default">
                                                     <div className="transition-all duration-500 ease-out opacity-90 group-hover:opacity-100 group-hover:scale-110">
-                                                        <Image src={item.icon} alt={item.name} width={20} height={20} unoptimized={item.icon.endsWith('.svg')} />
+                                                        <SkillIcon icon={item.icon} size={20} />
                                                     </div>
                                                     <span className="text-sm tracking-wide text-muted-foreground transition-colors duration-500 ease-out group-hover:text-foreground">
                                                         {item.name}
@@ -70,7 +95,7 @@ export default function Stack() {
                                                 <div className="absolute inset-0 bg-linear-to-tr from-foreground/5 to-transparent pointer-events-none" />
 
                                                 <div className="relative p-3 rounded-xl bg-secondary/50 ring-1 ring-border/50 shadow-inner group-hover:scale-110 transition-transform duration-500">
-                                                    <Image src={item.icon} alt={item.name} width={36} height={36} className="drop-shadow-lg" unoptimized={item.icon.endsWith('.svg')} />
+                                                    <SkillIcon icon={item.icon} size={36} />
                                                 </div>
                                                 <div className="flex flex-col items-center justify-center gap-1 z-10">
                                                     <span className="text-sm font-bold tracking-[0.15em] uppercase text-foreground">

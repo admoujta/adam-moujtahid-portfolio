@@ -192,27 +192,27 @@
   }
 
 }
-/* Moujtahid Adam — Data & IA visual identity */
+/* Portfolio palette */
 :root {
-  --background: oklch(0.12 0.035 265);
-  --foreground: oklch(0.96 0.02 220);
-  --card: oklch(0.16 0.04 265);
-  --card-foreground: oklch(0.96 0.02 220);
-  --popover: oklch(0.15 0.04 265);
-  --popover-foreground: oklch(0.96 0.02 220);
-  --primary: oklch(0.78 0.16 195);
-  --primary-foreground: oklch(0.12 0.035 265);
-  --secondary: oklch(0.21 0.06 275);
-  --secondary-foreground: oklch(0.93 0.03 220);
-  --muted: oklch(0.21 0.04 265);
-  --muted-foreground: oklch(0.72 0.06 245);
-  --accent: oklch(0.68 0.2 305);
-  --accent-foreground: oklch(0.98 0.01 220);
-  --border: oklch(0.35 0.08 260 / 45%);
-  --input: oklch(0.35 0.08 260 / 55%);
-  --ring: oklch(0.78 0.16 195);
+  --background: #091416;
+  --foreground: #edf6f3;
+  --card: #101e21;
+  --card-foreground: #edf6f3;
+  --popover: #142429;
+  --popover-foreground: #edf6f3;
+  --primary: #77e7cf;
+  --primary-foreground: #092520;
+  --secondary: #1a3032;
+  --secondary-foreground: #edf6f3;
+  --muted: #16272b;
+  --muted-foreground: #a0b8b7;
+  --accent: #a55747;
+  --accent-foreground: #fff5f2;
+  --border: #273e41;
+  --input: #365355;
+  --ring: #77e7cf;
 }
 
 body {
-  background-image: radial-gradient(circle at 78% 15%, oklch(0.32 0.14 300 / 18%), transparent 30%), radial-gradient(circle at 15% 80%, oklch(0.28 0.12 210 / 15%), transparent 28%);
+  background-image: radial-gradient(circle at 78% 15%, #a557472e, transparent 30%), radial-gradient(circle at 15% 80%, #16786629, transparent 28%);
 }

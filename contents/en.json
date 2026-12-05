@@ -1,16 +1,16 @@
 {
     "about": {
-        "intro": "I am **Moujtahid Adam**, a future *software engineer* specializing in **Data and Artificial Intelligence**.",
-        "description": "I build useful digital experiences with a focus on **data**, automation, and intelligent products. Curious and driven, I turn every new skill into a practical project.",
-        "full": "Hi, I am **Moujtahid Adam**, a future software engineer specializing in **Data and Artificial Intelligence**.\n\nI build modern web applications while developing my expertise in data science, machine learning, and intelligent systems. My goal is to create reliable, clear, and useful solutions that turn data into better decisions.\n\nI learn by building: understanding a problem, experimenting with a technology, and delivering a sustainable solution. I am especially interested in Python, SQL, data visualization, APIs, and applied AI."
+        "intro": "I’m **Moujtahid Adam**, a fourth-year computer and network engineering student at EMSI. I’ll specialize in **cybersecurity**.",
+        "description": "I’m in my **fourth year at EMSI**, studying computer engineering and networks. My next step is to specialize in cybersecurity.",
+        "full": "I’m in my fourth year of computer and network engineering at EMSI. I’ll specialize in cybersecurity and work toward becoming an engineer focused on protecting networks, systems and web applications.\n\nI’m building my foundations through Linux, networking and web development. In my software projects, I’ve worked with authentication and role-based access, and I’m learning how to apply those concepts to system and application security."
     },
     "manifesto": [
-        "DATA-DRIVEN THINKING",
-        "INTELLIGENT SYSTEMS",
-        "CLEAN ARCHITECTURE",
-        "CONTINUOUS LEARNING",
-        "USEFUL AUTOMATION",
-        "RESPONSIBLE AI"
+        "NETWORK SECURITY",
+        "LINUX SYSTEMS",
+        "ACCESS CONTROL",
+        "WEB SECURITY",
+        "SECURE DEVELOPMENT",
+        "CONTINUOUS LEARNING"
     ],
     "projects": [
         {
@@ -117,14 +117,12 @@
             "id": "03",
             "year": "2023 — PRESENT",
             "title": "ENGINEERING STUDIES",
-            "subtitle": "EMSI",
-            "description": "Continuing my engineering studies while strengthening my foundations in algorithms, programming, software development, databases, Linux environments, and computer systems.",
+            "subtitle": "EMSI · Fourth year",
+            "description": "I’m in my fourth year of computer engineering and networks at EMSI, building the systems, networking and software foundations I need for a cybersecurity specialization.",
             "stack": [
-                "C",
-                "PYTHON",
+                "NETWORKING",
                 "LINUX",
-                "SQL",
-                "GIT"
+                "SOFTWARE DEVELOPMENT"
             ]
         },
         {
@@ -141,28 +139,27 @@
         },
         {
             "id": "05",
-            "year": "CURRENT PATH",
-            "title": "BIG DATA & AI",
-            "subtitle": "Specialization",
-            "description": "Currently developing deeper expertise in Big Data and Artificial Intelligence, with a focus on data processing, databases, analytics, intelligent systems, and scalable software solutions.",
+            "year": "CURRENT FOCUS",
+            "title": "PREPARING FOR CYBERSECURITY",
+            "subtitle": "Networks, systems and web security",
+            "description": "I’m learning how Linux permissions, network protocols and web authentication help protect systems and applications.",
             "stack": [
-                "PYTHON",
-                "SQL",
-                "BIG DATA",
-                "AI"
+                "LINUX PERMISSIONS",
+                "TCP/IP",
+                "HTTPS",
+                "ACCESS CONTROL"
             ]
         },
         {
             "id": "06",
             "year": "CAREER GOAL",
-            "title": "SOFTWARE ENGINEER",
-            "subtitle": "Software × Data × AI",
-            "description": "My goal is to become a Software Engineer capable of designing robust and scalable applications while combining strong software engineering principles with expertise in Big Data and Artificial Intelligence.",
+            "title": "CYBERSECURITY ENGINEER",
+            "subtitle": "Cybersecurity specialization",
+            "description": "I’ll specialize in cybersecurity with the goal of becoming an engineer who protects networks, systems and applications.",
             "stack": [
-                "SOFTWARE ENGINEERING",
-                "DATA ENGINEERING",
-                "BIG DATA",
-                "ARTIFICIAL INTELLIGENCE"
+                "NETWORK SECURITY",
+                "SYSTEM SECURITY",
+                "APPLICATION SECURITY"
             ]
         }
     ]

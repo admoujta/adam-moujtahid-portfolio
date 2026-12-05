@@ -8,18 +8,20 @@ import { ArrowRight, Mouse } from "lucide-react";
 import { ContactModal } from "@/components/modals/contact-modal";
 import { InteractiveParticles } from "@/components/effects/interactive-particles";
 
+const PORTRAIT = "/profile/adam-moujtahid-portrait.webp";
+
 const TRACK_1 = [
-    "/hero-data-ai.png",
-    "/moujtahid-profile.png",
-    "/hero-ai-workstation.png",
-    "/hero-ai-network.png",
+    "/hero-network-rack.webp",
+    PORTRAIT,
+    "/hero-cyber-operations.webp",
+    PORTRAIT,
 ] as const;
 
 const TRACK_2 = [
-    "/hero-ai-network.png",
-    "/moujtahid-profile.png",
-    "/hero-ai-workstation.png",
-    "/hero-data-ai.png",
+    "/hero-cyber-operations.webp",
+    PORTRAIT,
+    "/hero-network-rack.webp",
+    PORTRAIT,
 ] as const;
 
 const COL_1_IMAGES = [...TRACK_1, ...TRACK_1];
@@ -70,7 +72,7 @@ export default function Hero() {
                             <div key={idx} className="w-full aspect-3/4 relative overflow-hidden rounded-4xl border border-border/5">
                                 <Image
                                     src={src}
-                                    alt="Portrait"
+                                    alt={src === PORTRAIT ? "Moujtahid Adam" : ""}
                                     fill
                                     sizes="(max-width: 768px) 0px, (max-width: 1280px) 20vw, 12vw"
                                     priority
@@ -95,7 +97,7 @@ export default function Hero() {
                             <div key={idx} className="w-full aspect-3/4 relative overflow-hidden rounded-4xl border border-border/5">
                                 <Image
                                     src={src}
-                                    alt="Portrait"
+                                    alt={src === PORTRAIT ? "Moujtahid Adam" : ""}
                                     fill
                                     sizes="(max-width: 640px) 45vw, (max-width: 1280px) 20vw, 12vw"
                                     priority
@@ -145,9 +147,8 @@ export default function Hero() {
                     <div className="overflow-hidden">
                         <h1 className="max-w-[min(92vw,1100px)] text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl 3xl:text-[140px] font-black tracking-tighter leading-[0.85] text-foreground uppercase whitespace-normal">
                             Moujtahid Adam
-                            <br />
-                            <span className="text-foreground/80">
-                                Data & IA
+                            <span className="mt-2 block text-[0.67em] leading-[1.02] text-primary">
+                                {dict.specialty}
                             </span>
                         </h1>
                     </div>
