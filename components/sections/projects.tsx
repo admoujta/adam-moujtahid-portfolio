@@ -1,234 +1,232 @@
 "use client";
 
-import { motion, useTransform, useScroll, useSpring } from "framer-motion";
-import React, { useRef, useState, useEffect } from "react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import Image from "next/image";
+import { ArrowDown, ArrowUpRight, Github, PanelsTopLeft } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
+import { useLenis } from "@/providers/smooth-scroll-provider";
 import { useMediaQuery, BREAKPOINTS } from "@/hooks/use-media-query";
 import { BlurReveal } from "@/components/effects/blur-reveal";
 import { ProjectModal } from "@/components/modals/project-modal";
 import type { ProjectItem } from "@/types/project";
 
+const filters = ["all", "web", "ai"] as const;
+type ProjectFilter = (typeof filters)[number];
+
 export default function Projects() {
     const { content, dict } = useLanguage();
-
-    const isDesktop = useMediaQuery(BREAKPOINTS.xl);
-
-    const targetRef = useRef<HTMLDivElement>(null);
-    const horizontalContainerRef = useRef<HTMLDivElement>(null);
-
-    const [measurements, setMeasurements] = useState({ scrollRange: 0, dynamicHeight: "auto" });
+    const lenis = useLenis();
+    const wideViewport = useMediaQuery(`${BREAKPOINTS.xl} and (min-height: 600px)`);
+    const reduceMotion = useReducedMotion();
+    const horizontal = wideViewport && !reduceMotion;
+    const sectionRef = useRef<HTMLElement>(null);
+    const trackRef = useRef<HTMLDivElement>(null);
+    const projectOpener = useRef<HTMLButtonElement>(null);
+    const [trackSize, setTrackSize] = useState({ range: 0, height: 0 });
+    const [filter, setFilter] = useState<ProjectFilter>("all");
     const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
+    const projects = content.projects.filter((project) => filter === "all" || project.group === filter);
+
     useEffect(() => {
-        if (!isDesktop) {
-            const frame = requestAnimationFrame(() => {
-                setMeasurements({ scrollRange: 0, dynamicHeight: "auto" });
-            });
-            return () => cancelAnimationFrame(frame);
-        }
+        const track = trackRef.current;
+        if (!horizontal || !track) return;
 
-        const updateMeasurements = () => {
-            if (horizontalContainerRef.current) {
-                const totalWidth = horizontalContainerRef.current.scrollWidth;
-                const viewportW = window.innerWidth;
-                const range = totalWidth - viewportW;
-                const safeRange = range > 0 ? range : 0;
-
-                setMeasurements({
-                    scrollRange: safeRange,
-                    dynamicHeight: `${safeRange + window.innerHeight}px`,
-                });
-            }
+        const measure = () => {
+            const range = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+            const height = range + window.innerHeight;
+            setTrackSize((previous) => previous.range === range && previous.height === height ? previous : { range, height });
         };
 
-        updateMeasurements();
-
-        const timeout = setTimeout(updateMeasurements, 100);
-        const resizeObserver = new ResizeObserver(() => {
-            requestAnimationFrame(updateMeasurements);
-        });
-
-        if (horizontalContainerRef.current) {
-            resizeObserver.observe(horizontalContainerRef.current);
-        }
-
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(track);
+        window.addEventListener("resize", measure);
         return () => {
-            clearTimeout(timeout);
-            resizeObserver.disconnect();
+            observer.disconnect();
+            window.removeEventListener("resize", measure);
         };
-    }, [isDesktop, content.projects]);
+    }, [horizontal]);
 
     const { scrollYProgress } = useScroll({
-        target: targetRef,
+        target: sectionRef,
         offset: ["start start", "end end"],
     });
-
-    const x = useTransform(scrollYProgress, [0, 1], [0, -measurements.scrollRange]);
+    const x = useTransform(scrollYProgress, [0, 1], [0, -trackSize.range]);
     const smoothX = useSpring(x, { stiffness: 400, damping: 60, restDelta: 0.5 });
 
-    const handleOpenProject = (project: ProjectItem) => {
-        setSelectedProject(project);
-        setIsModalOpen(true);
-    };
+    function scrollToTrackOffset(offset: number) {
+        if (!sectionRef.current) return;
+        const top = window.scrollY + sectionRef.current.getBoundingClientRect().top + offset;
+        if (lenis) lenis.scrollTo(top, { immediate: true });
+        else window.scrollTo({ top, behavior: "instant" });
+    }
+
+    function changeFilter(value: ProjectFilter) {
+        if (filter === value) return;
+        if (horizontal) {
+            scrollToTrackOffset(0);
+            smoothX.jump(0);
+        }
+        setFilter(value);
+    }
+
+    function revealFocusedCard(event: FocusEvent<HTMLButtonElement>) {
+        if (!horizontal || !event.currentTarget.matches(":focus-visible")) return;
+        const { left, right, width } = event.currentTarget.getBoundingClientRect();
+        const viewport = document.documentElement.clientWidth;
+        if (left >= 0 && right <= viewport) return;
+
+        const centered = -smoothX.get() + left + (width - viewport) / 2;
+        const offset = Math.min(trackSize.range, Math.max(0, centered));
+        scrollToTrackOffset(offset);
+        smoothX.jump(-offset);
+    }
+
+    const heading = (
+        <div className="flex max-w-lg flex-col items-start gap-4">
+            <span className="title-counter text-primary">[003]</span>
+            <h2 className="title" id="projects-title">{dict.title.projects}</h2>
+            <p className="max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">{dict.projectsIntro}</p>
+            <div className="mt-1 flex flex-wrap gap-2" role="group" aria-label={dict.projectsGallery.label}>
+                {filters.map((value) => (
+                    <button
+                        type="button"
+                        key={value}
+                        aria-pressed={value === filter}
+                        aria-controls="project-gallery"
+                        onClick={() => changeFilter(value)}
+                        className="min-h-10 cursor-pointer rounded border border-border px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-pressed:border-primary/65 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                    >
+                        {dict.projectsGallery.filters[value]}
+                    </button>
+                ))}
+            </div>
+            <a
+                className="inline-flex min-h-10 items-center gap-2 text-sm text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                href="https://github.com/admoujta?tab=repositories"
+                target="_blank"
+                rel="noreferrer"
+            >
+                <Github size={15} aria-hidden="true" />
+                {dict.projectsGallery.github}
+                <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+            {horizontal && (
+                <span className="mt-4 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    <ArrowDown size={15} className="text-primary" aria-hidden="true" />{dict.projectsScrollText}
+                </span>
+            )}
+        </div>
+    );
+
+    const cards = projects.map((project) => (
+        <ProjectCard
+            key={project.id}
+            project={project}
+            actionLabel={dict.projectsGallery.open}
+            onFocus={revealFocusedCard}
+            onOpen={(button) => {
+                projectOpener.current = button;
+                setSelectedProject(project);
+                setIsModalOpen(true);
+            }}
+        />
+    ));
 
     return (
         <section
-            ref={targetRef}
+            ref={sectionRef}
             data-slot="projects"
-            className="relative py-16 md:py-24 lg:py-32 xl:py-0"
-            style={{ height: measurements.dynamicHeight }}
+            aria-labelledby="projects-title"
+            className={horizontal ? "relative [overflow-anchor:none]" : "relative py-16 md:py-24 lg:py-32"}
+            style={horizontal && trackSize.height ? { height: trackSize.height } : undefined}
         >
-            <div
-                className={`
-                    w-full 
-                    ${isDesktop
-                        ? "sticky top-0 h-screen flex items-center overflow-hidden"
-                        : "relative flex flex-col"
-                    }
-                `}
-            >
-
-                {!isDesktop ? (
-                    <>
-                        <div className="flex flex-col gap-4 px-container mb-10">
-                            <BlurReveal>
-                                <span className="title-counter">
-                                    [003]
-                                </span>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <h2 className="title">
-                                    {dict.title.projects}
-                                </h2>
-                            </BlurReveal>
-
-                            <BlurReveal>
-                                <p className="mt-4 text-muted-foreground text-lg">
-                                    {dict.projectsIntro}
-                                </p>
-                            </BlurReveal>
+            {horizontal ? (
+                <div className="sticky top-0 flex h-screen w-full items-center overflow-clip pt-12">
+                    <motion.div ref={trackRef} style={{ x: smoothX }} className="flex w-max items-center gap-8 px-container">
+                        <div className="w-[min(34vw,36rem)] shrink-0 pr-6">
+                            <BlurReveal>{heading}</BlurReveal>
                         </div>
-                        <div className="flex flex-col w-full max-w-full px-container gap-container">
-                            {content.projects.map((project: ProjectItem) => (
-                                <ProjectCard
-                                    key={project.id}
-                                    project={project}
-                                    onClick={() => handleOpenProject(project)}
-                                />
-                            ))}
-                        </div>
-                    </>
-                ) : (
-                    <motion.div
-                        ref={horizontalContainerRef}
-                        style={{ x: smoothX }}
-                        className="flex px-container w-max items-center"
-                    >
-                        <div className="w-[60vw] xl:w-[40vw] shrink-0 flex flex-col justify-center">
-
-                            <div className="flex flex-col gap-4">
-
-                                <BlurReveal>
-                                    <span className="title-counter">
-                                        [003]
-                                    </span>
-                                </BlurReveal>
-
-                                <BlurReveal>
-                                    <h2 className="title">
-                                        {dict.title.projects}
-                                    </h2>
-                                </BlurReveal>
-
-                                <BlurReveal>
-                                    <p className="mt-4 text-5xl font-light leading-tight">
-                                        {dict.projectsIntro}
-                                    </p>
-                                </BlurReveal>
-
-                                <BlurReveal>
-                                    <div className="mt-12 flex items-center gap-4">
-                                        <div className="h-px w-24 bg-border" />
-                                        <span className="text-sm font-mono text-foreground/40 uppercase">
-                                            {dict.projectsScrollText}
-                                        </span>
-                                    </div>
-                                </BlurReveal>
-
-                            </div>
-
-                        </div>
-
-                        {content.projects.map((project: ProjectItem) => (
-                            <ProjectCard
-                                key={project.id}
-                                project={project}
-                                onClick={() => handleOpenProject(project)}
-                            />
-                        ))}
-
-                        <div className="w-[40vw] h-[70vh] shrink-0 flex flex-col justify-center items-center">
-                            <h3 className="text-[10vw] font-black tracking-tighter text-border uppercase">
-                                {dict.projectsEndText}
-                            </h3>
+                        <div id="project-gallery" className="project-track flex items-center gap-6">
+                            {cards}
                         </div>
                     </motion.div>
-                )}
-            </div>
+                </div>
+            ) : (
+                <div className="container mx-auto px-container">
+                    <div className="mb-8">{heading}</div>
+                    <div id="project-gallery" className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
+                        {cards}
+                    </div>
+                </div>
+            )}
 
             <ProjectModal
                 open={isModalOpen}
                 onOpenChange={setIsModalOpen}
                 project={selectedProject}
+                onCloseAutoFocus={(event) => {
+                    event.preventDefault();
+                    projectOpener.current?.focus();
+                }}
             />
         </section>
     );
 }
 
-const ProjectCard = React.memo(function ProjectCard({ project, onClick }: { project: ProjectItem; onClick?: () => void }) {
+type ProjectCardProps = {
+    project: ProjectItem;
+    actionLabel: string;
+    onOpen: (button: HTMLButtonElement) => void;
+    onFocus: (event: FocusEvent<HTMLButtonElement>) => void;
+};
+
+function ProjectCard({ project, actionLabel, onOpen, onFocus }: ProjectCardProps) {
     return (
-        <BlurReveal>
-            <div
-                onClick={onClick}
-                className="group relative w-full xl:w-[45vw] max-w-3xl aspect-4/3 shrink-0 xl:mx-6 perspective-1000 cursor-pointer"
-            >
-                <div className="relative w-full h-full overflow-hidden bg-muted border border-border/50 transition-all duration-700 ease-out group-hover:border-foreground/20">
-                    <div className="absolute inset-0 z-0">
-                        <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            sizes="(max-width: 1280px) 100vw, 45vw"
-                            loading="lazy"
-                            className="object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-1000 grayscale group-hover:grayscale-0"
-                        />
-                        <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
-                    </div>
-
-                    <div className="absolute inset-0 z-10 flex flex-col justify-between p-6 xl:p-12">
-                        <div className="flex justify-between items-start">
-                            <div className="overflow-hidden">
-                                <span className="block text-xs xl:text-sm font-mono tracking-widest text-muted-foreground uppercase transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 delay-100">
-                                    {project.category}
-                                </span>
-                            </div>
-                            <div className="overflow-hidden">
-                                <span className="block text-xs xl:text-sm font-mono text-muted-foreground transform translate-y-full group-hover:translate-y-0 transition-transform duration-500 delay-200">
-                                    {project.year}
-                                </span>
-                            </div>
-                        </div>
-
-                        <h3 className="absolute bottom-6 md:bottom-8 2xl:bottom-12 left-6 md:left-8 2xl:left-12 text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-black tracking-tighter uppercase text-foreground opacity-10 group-hover:opacity-100 transition-opacity duration-500 delay-100 pointer-events-none">
-                            {project.title}
-                        </h3>
-                    </div>
-
+        <article className="project-card group relative isolate flex min-h-64 shrink-0 flex-col justify-between overflow-hidden border border-border bg-card px-4 py-4 transition-colors hover:border-primary/60 focus-within:border-primary sm:px-6 sm:py-6">
+            {project.image ? (
+                <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 639px) 100vw, 48vw"
+                    className="-z-20 object-cover object-top opacity-80 transition-transform duration-500 group-hover:scale-[1.035] motion-reduce:transition-none"
+                />
+            ) : (
+                <div className="project-cover-grid absolute inset-0 -z-20 grid place-items-center text-primary/65" aria-hidden="true">
+                    <PanelsTopLeft className="mb-8 size-20 sm:size-28" strokeWidth={1} />
                 </div>
+            )}
+            <div className="absolute inset-0 -z-10 bg-linear-to-t from-background via-background/65 to-background/20" aria-hidden="true" />
+
+            <div className="flex flex-wrap items-start justify-between gap-2">
+                <p className="bg-background/90 px-2 py-1 font-mono text-xs font-medium text-primary">{project.category}</p>
+                <p className="bg-background/90 px-2 py-1 font-mono text-xs text-muted-foreground">{project.year}</p>
             </div>
-        </BlurReveal>
+
+            <div className="flex items-end justify-between gap-3">
+                <div className="min-w-0">
+                    <h3 className="text-2xl font-bold leading-tight tracking-tight text-foreground md:text-3xl xl:text-4xl">{project.title}</h3>
+                    <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                        {project.stack.slice(0, 3).map((name) => <li key={name}>{name}</li>)}
+                    </ul>
+                </div>
+                <span className="grid size-10 shrink-0 place-items-center border border-primary/40 bg-background/80 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground" aria-hidden="true">
+                    <ArrowUpRight size={18} />
+                </span>
+            </div>
+
+            <button
+                type="button"
+                className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-3 focus-visible:outline-primary"
+                aria-label={`${actionLabel} — ${project.title}`}
+                aria-haspopup="dialog"
+                onClick={(event) => onOpen(event.currentTarget)}
+                onFocus={onFocus}
+            />
+        </article>
     );
-});
+}

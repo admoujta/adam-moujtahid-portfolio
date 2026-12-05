@@ -216,3 +216,25 @@
 body {
   background-image: radial-gradient(circle at 78% 15%, #a557472e, transparent 30%), radial-gradient(circle at 15% 80%, #16786629, transparent 28%);
 }
+
+@layer components {
+  .project-card {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-cover-grid {
+    background-image:
+      radial-gradient(ellipse at 50% 38%, color-mix(in srgb, var(--primary) 20%, transparent), transparent 65%),
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: auto, 28px 28px, 28px 28px;
+  }
+
+  @media (min-width: 1280px) {
+    .project-track .project-card {
+      width: min(42vw, 44rem);
+    }
+  }
+}

@@ -23,9 +23,8 @@
     "backendStack": "Backend & APIs",
     "databaseStack": "Données & bases de données",
     "toolsStack": "Systèmes, réseaux et outils",
-    "projectsIntro": "A selection of projects and experiments around **software**, **data**, and **AI**.",
-    "projectsScrollText": "Scroll to explore",
-    "projectsEndText": "End",
+    "projectsIntro": "Mes applications web et mes projets personnels en IA, avec des exemples d’authentification et de gestion des accès par rôle.",
+    "projectsScrollText": "Défiler pour découvrir les projets",
     "roadmapDescription": "Mon parcours d’ingénieur à l’EMSI et les étapes qui me préparent à travailler en cybersécurité.",
     "contactIntroText": "Je suis ouvert aux stages et aux projets en cybersécurité, en réseaux et en systèmes.",
     "sendEmail": "Envoyer un email",
@@ -36,7 +35,7 @@
     "aboutProject": "À propos du projet",
     "technologies": "Technologies",
     "liveDemo": "Démo en ligne",
-    "sourceCode": "Code source",
+    "sourceCode": "Voir sur GitHub",
     "notFound": {
         "title": "Page Not Found",
         "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
@@ -44,6 +43,16 @@
     },
     "programmingStack": "Langages de programmation",
     "specialty": "Futur ingénieur en cybersécurité",
+    "projectsGallery": {
+        "label": "Filtrer les projets par domaine",
+        "filters": {
+            "all": "Tous les projets",
+            "web": "Applications web",
+            "ai": "RAG et LLM"
+        },
+        "open": "Voir le projet",
+        "github": "Voir tous les dépôts"
+    },
     "metadata": {
         "title": "Moujtahid Adam — Futur ingénieur en cybersécurité",
         "description": "Étudiant en quatrième année d’ingénierie informatique et réseaux à l’EMSI, je prépare ma spécialisation en cybersécurité des réseaux, des systèmes et des applications web."

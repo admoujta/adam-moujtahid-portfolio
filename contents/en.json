@@ -14,78 +14,119 @@
     ],
     "projects": [
         {
-            "id": "1",
-            "title": "E-commerce",
-            "category": "E-commerce platform",
+            "id": "medical-management-system",
+            "group": "web",
             "year": "2026",
-            "description": "An online commerce project focused on a clear shopping experience and practical product management.",
-            "image": "/projects/ecommerce.png",
-            "repo": "https://github.com/admoujta/e-commerce",
-            "stack": [
-                "React",
-                "Node.js",
-                "MongoDB"
-            ]
-        },
-        {
-            "id": "2",
-            "title": "Portfolio V2",
-            "category": "Portfolio",
-            "year": "2026",
-            "description": "A second portfolio iteration focused on presenting projects, skills, and professional progress with a refined interface.",
-            "image": "/projects/portfolio-v2.png.png",
-            "repo": "https://github.com/admoujta/portfolio-v2",
-            "stack": [
-                "Next.js",
-                "React",
-                "Tailwind CSS",
-                "Framer Motion"
-            ],
-            "demo": "https://portfolio-v2-tau-ochre.vercel.app/"
-        },
-        {
-            "id": "3",
-            "title": "Management Event",
-            "category": "Event management",
-            "year": "2026",
-            "description": "A management platform designed to organize event information and streamline event-related workflows.",
-            "image": "/projects/management-event.png",
-            "repo": "https://github.com/admoujta/management-event",
-            "stack": [
-                "React",
-                "Node.js",
-                "MongoDB"
-            ]
-        },
-        {
-            "id": "4",
-            "title": "Portail Absence",
-            "category": "Attendance portal",
-            "year": "2026",
-            "description": "A portal for managing absence records and making attendance information easier to follow.",
-            "image": "/projects/portail-absence.png",
-            "repo": "https://github.com/admoujta/portail-absence",
-            "stack": [
-                "React",
-                "Python",
-                "PostgreSQL"
-            ]
-        },
-        {
-            "id": "5",
-            "title": "Gestion Santé",
-            "category": "Health management",
-            "year": "2026",
-            "description": "A digital health management project designed to organize information and support clearer operational workflows.",
+            "repo": "https://github.com/admoujta/Medical-Management-System",
             "image": "/projects/gestion-sante.png",
-            "repo": "https://github.com/admoujta/gestion-sante",
             "stack": [
                 "FastAPI",
-                "Python",
                 "PostgreSQL",
                 "React",
-                "Tailwind CSS"
-            ]
+                "Redis",
+                "Docker"
+            ],
+            "title": "Medical Management System",
+            "category": "Healthcare software",
+            "description": "A multi-tenant healthcare platform for managing clinics, with JWT authentication and data separated by clinic."
+        },
+        {
+            "id": "restaurant-management-system",
+            "group": "web",
+            "year": "2026",
+            "repo": "https://github.com/admoujta/restaurant-management-system",
+            "stack": [
+                "PHP",
+                "Symfony",
+                "Doctrine",
+                "PHPUnit"
+            ],
+            "title": "Restaurant Management System",
+            "category": "Restaurant management",
+            "description": "A Symfony application for reservations and restaurant operations, with protected routes and dedicated views for administrators, waiters and customers.",
+            "image": "/projects/restaurant-management-system.webp",
+            "imageAlt": "Illustration of a restaurant host counter with a tablet showing a table plan"
+        },
+        {
+            "id": "codemind-rag",
+            "group": "ai",
+            "year": "2026",
+            "repo": "https://github.com/admoujta/codemind-engine",
+            "image": "/projects/codemind-rag.webp",
+            "stack": [
+                "Python",
+                "FastAPI",
+                "React",
+                "SQLite",
+                "Ollama"
+            ],
+            "title": "CodeMind RAG",
+            "category": "Personal RAG project",
+            "description": "A local workspace for exploring codebases. It combines keyword and semantic search and cites the source files and line ranges behind each answer."
+        },
+        {
+            "id": "minigpt-studio",
+            "group": "ai",
+            "year": "2026",
+            "repo": "https://github.com/admoujta/MiniGPT",
+            "image": "/projects/minigpt-studio.webp",
+            "stack": [
+                "Python",
+                "PyTorch",
+                "FastAPI",
+                "React",
+                "TypeScript"
+            ],
+            "title": "MiniGPT Studio",
+            "category": "Personal language model",
+            "description": "A small GPT-style model trained from scratch in PyTorch, with a byte-level tokenizer and a browser playground for exploring token probabilities and training curves."
+        },
+        {
+            "id": "attendance-portal",
+            "group": "web",
+            "year": "2026",
+            "repo": "https://github.com/admoujta/Portail-Absence",
+            "image": "/projects/portail-absence.png",
+            "stack": [
+                "Python",
+                "Django",
+                "React",
+                "PostgreSQL"
+            ],
+            "title": "Attendance & Grades Portal",
+            "category": "Academic management",
+            "description": "A school portal for tracking attendance and grades and sharing reports with families and staff."
+        },
+        {
+            "id": "event-management",
+            "group": "web",
+            "year": "2026",
+            "repo": "https://github.com/admoujta/Management-Event",
+            "image": "/projects/management-event.png",
+            "stack": [
+                "Python",
+                "Django",
+                "Django REST Framework",
+                "MySQL"
+            ],
+            "title": "Event Management",
+            "category": "Web application",
+            "description": "A Django application for organizing events and managing participants and registrations through a REST API."
+        },
+        {
+            "id": "ecommerce",
+            "group": "web",
+            "year": "2026",
+            "repo": "https://github.com/admoujta/E-commerce",
+            "image": "/projects/ecommerce.png",
+            "stack": [
+                "HTML",
+                "CSS",
+                "JavaScript"
+            ],
+            "title": "E-commerce",
+            "category": "Web application",
+            "description": "A responsive gaming storefront with a persistent shopping cart and automatically calculated order totals."
         }
     ],
     "roadmap": [

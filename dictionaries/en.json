@@ -23,9 +23,8 @@
     "backendStack": "Backend & APIs",
     "databaseStack": "Data & databases",
     "toolsStack": "Systems, networking & tools",
-    "projectsIntro": "A selection of projects and experiments around **software**, **data**, and **AI**.",
-    "projectsScrollText": "Scroll to explore",
-    "projectsEndText": "End",
+    "projectsIntro": "My web applications and personal AI projects, including work on authentication and role-based access.",
+    "projectsScrollText": "Scroll to browse projects",
     "roadmapDescription": "My engineering studies at EMSI and the steps I’m taking toward a career in cybersecurity.",
     "contactIntroText": "I’m interested in internship and project opportunities in cybersecurity, networking and systems.",
     "sendEmail": "Send an email",
@@ -36,7 +35,7 @@
     "aboutProject": "About the project",
     "technologies": "Technologies",
     "liveDemo": "Live demo",
-    "sourceCode": "Source code",
+    "sourceCode": "View on GitHub",
     "notFound": {
         "title": "Page Not Found",
         "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
@@ -44,6 +43,16 @@
     },
     "programmingStack": "Programming Languages",
     "specialty": "Future Cybersecurity Engineer",
+    "projectsGallery": {
+        "label": "Filter projects by category",
+        "filters": {
+            "all": "All projects",
+            "web": "Web applications",
+            "ai": "RAG & LLM"
+        },
+        "open": "View project",
+        "github": "View all repositories"
+    },
     "metadata": {
         "title": "Moujtahid Adam — Future Cybersecurity Engineer",
         "description": "Fourth-year computer and network engineering student at EMSI with a cybersecurity specialization ahead and an interest in network, system and web security."
