@@ -84,11 +84,11 @@ export function Preloader() {
                             <div className="absolute inset-3 rounded-full border border-border/50 bg-secondary/5 backdrop-blur-md" />
 
                             <Image
-                                src="/logo-moujtahid-adam.png"
-                                alt="Logo"
-                                width={56}
-                                height={56}
-                                className="object-contain z-10"
+                                src="/ma-circuit-mark.webp"
+                                alt="Logo MA"
+                                width={64}
+                                height={64}
+                                className="relative z-10 object-contain drop-shadow-[0_0_9px_color-mix(in_srgb,var(--primary)_35%,transparent)]"
                                 priority
                             />
                         </div>
