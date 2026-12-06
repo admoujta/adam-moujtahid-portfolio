@@ -1,361 +1,195 @@
 <div align="center">
 
-# ⚡ Adam Moujtahid — Portfolio
+# Adam Moujtahid
 
-### Software Engineering × Data × Artificial Intelligence
+**Computer & Network Engineering Student · Future Cybersecurity Specialization**
 
-<p>
-  A modern personal portfolio built to present my projects, technical stack, academic journey,
-  and evolution toward software engineering, Big Data and Artificial Intelligence.
-</p>
+Personal portfolio showcasing software engineering projects, technical foundations and my journey toward securing networks, systems and applications.
 
-<p>
-  <img src="https://img.shields.io/badge/Next.js-16.1.6-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-</p>
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/admoujta)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adam-moujtahid-0416b019a)
+[![Email](https://img.shields.io/badge/Contact-334155?style=for-the-badge&logo=gmail&logoColor=white)](mailto:moujtahidadam5@gmail.com)
 
-<p>
-  <img src="https://img.shields.io/badge/Framer_Motion-12-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Lenis-Smooth_Scroll-111111?style=flat-square" alt="Lenis" />
-  <img src="https://img.shields.io/badge/Vercel-Deployment-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
-  <img src="https://img.shields.io/badge/Responsive-Design-22C55E?style=flat-square" alt="Responsive" />
-</p>
-
-**Build. Learn. Improve. Repeat.**
+[Projects](#selected-projects) · [Technical skills](#technical-skills) · [Architecture](#architecture) · [Getting started](#getting-started) · [French README](README-FR.md)
 
 </div>
 
 ---
 
-## ✨ About the Portfolio
+## About
 
-This repository contains my personal portfolio — a project designed to represent not only what I build, but also the direction of my engineering journey.
+I am a fourth-year Computer Engineering & Networks student at EMSI, Morocco, preparing to specialize in cybersecurity. My experience building web applications and working with databases informs my interest in authentication, access control and secure software development.
 
-I am **Adam Moujtahid**, a Computer Engineering & Networks student at **EMSI**, currently strengthening my expertise in **Software Engineering, Big Data and Artificial Intelligence**.
+My current focus is developing strong foundations in Linux, networking, system security and web application security, while continuing to explore software engineering and applied AI through practical projects.
 
-My approach is simple:
+| Education | Experience | Direction |
+| :--- | :--- | :--- |
+| EMSI · Fourth year | Software development internship · IRMA Services | Cybersecurity specialization |
 
-```text
-Understand the problem
-        ↓
-Learn the right technology
-        ↓
-Build a practical solution
-        ↓
-Improve the architecture
-        ↓
-Turn experience into stronger engineering skills
-```
+## Selected projects
 
-The portfolio focuses on modern web development while presenting my interest in data-driven systems, automation and intelligent applications.
-
----
-
-## 🧭 Engineering Direction
-
-<div align="center">
-
-### DATA-DRIVEN THINKING · INTELLIGENT SYSTEMS · CLEAN ARCHITECTURE
-### CONTINUOUS LEARNING · USEFUL AUTOMATION · RESPONSIBLE AI
-
-</div>
-
-My long-term objective is to become a **Software Engineer** capable of building robust and scalable applications while combining strong software engineering foundations with **Data Engineering, Big Data and AI**.
-
----
-
-## 🚀 Featured Projects
+A selection of projects spanning application development, access control and artificial intelligence.
 
 <table>
 <tr>
-<td width="50%" align="center">
-
-### 🛒 E-commerce
-
-<img src="public/projects/ecommerce.png" alt="E-commerce project" width="100%" />
-
-Shopping-oriented project focused on a clear user experience and practical product management.
-
-**Project · 2026**
-
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/Medical-Management-System">Medical Management System</a></h3>
+<a href="https://github.com/admoujta/Medical-Management-System"><img src="public/projects/gestion-sante.png" alt="Medical Management System" width="100%" /></a>
+<p>A multi-tenant healthcare platform for managing clinics, with JWT authentication and data separated by clinic.</p>
+<p><code>FastAPI</code> · <code>PostgreSQL</code> · <code>React</code> · <code>Redis</code> · <code>Docker</code></p>
 </td>
-<td width="50%" align="center">
-
-### 💼 Portfolio V2
-
-<img src="public/projects/portfolio-v2.png.png" alt="Portfolio V2" width="100%" />
-
-A refined portfolio iteration designed to present projects, skills and professional progress.
-
-**Next.js · React · Tailwind CSS · Framer Motion**
-
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/restaurant-management-system">Restaurant Management System</a></h3>
+<a href="https://github.com/admoujta/restaurant-management-system"><img src="public/projects/restaurant-management-system.webp" alt="Restaurant Management System" width="100%" /></a>
+<p>A Symfony application for reservations and restaurant operations, with protected routes and dedicated views for administrators, waiters and customers.</p>
+<p><code>PHP</code> · <code>Symfony</code> · <code>Doctrine</code> · <code>PHPUnit</code></p>
 </td>
 </tr>
 <tr>
-<td width="50%" align="center">
-
-### 📅 Management Event
-
-<img src="public/projects/management-event.png" alt="Management Event project" width="100%" />
-
-A management platform created to organize event information and streamline related workflows.
-
-**Project · 2026**
-
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/codemind-engine">CodeMind RAG</a></h3>
+<a href="https://github.com/admoujta/codemind-engine"><img src="public/projects/codemind-rag.webp" alt="CodeMind RAG" width="100%" /></a>
+<p>A local workspace for exploring codebases. It combines keyword and semantic search and cites the source files and line ranges behind each answer.</p>
+<p><code>Python</code> · <code>FastAPI</code> · <code>React</code> · <code>SQLite</code> · <code>Ollama</code></p>
 </td>
-<td width="50%" align="center">
-
-### 🏥 Gestion Santé
-
-<img src="public/projects/gestion-sante.png" alt="Health Management project" width="100%" />
-
-A digital health-management project designed around organized information and clearer operational workflows.
-
-**FastAPI · Python · PostgreSQL · React · Tailwind CSS**
-
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/MiniGPT">MiniGPT Studio</a></h3>
+<a href="https://github.com/admoujta/MiniGPT"><img src="public/projects/minigpt-studio.webp" alt="MiniGPT Studio" width="100%" /></a>
+<p>A small GPT-style model trained from scratch in PyTorch, with a byte-level tokenizer and a browser playground for exploring token probabilities and training curves.</p>
+<p><code>Python</code> · <code>PyTorch</code> · <code>FastAPI</code> · <code>React</code> · <code>TypeScript</code></p>
 </td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/Portail-Absence">Attendance & Grades Portal</a></h3>
+<a href="https://github.com/admoujta/Portail-Absence"><img src="public/projects/portail-absence.png" alt="Attendance & Grades Portal" width="100%" /></a>
+<p>A school portal for tracking attendance and grades and sharing reports with families and staff.</p>
+<p><code>Python</code> · <code>Django</code> · <code>React</code> · <code>PostgreSQL</code></p>
+</td>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/Management-Event">Event Management</a></h3>
+<a href="https://github.com/admoujta/Management-Event"><img src="public/projects/management-event.png" alt="Event Management" width="100%" /></a>
+<p>A Django application for organizing events and managing participants and registrations through a REST API.</p>
+<p><code>Python</code> · <code>Django</code> · <code>Django REST Framework</code> · <code>MySQL</code></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<h3><a href="https://github.com/admoujta/E-commerce">E-commerce</a></h3>
+<a href="https://github.com/admoujta/E-commerce"><img src="public/projects/ecommerce.png" alt="E-commerce" width="100%" /></a>
+<p>A responsive gaming storefront with a persistent shopping cart and automatically calculated order totals.</p>
+<p><code>HTML</code> · <code>CSS</code> · <code>JavaScript</code></p>
+</td>
+<td width="50%" valign="top"><h3>Explore more</h3><p>Discover additional experiments and engineering projects on my <a href="https://github.com/admoujta">GitHub profile</a>.</p></td>
 </tr>
 </table>
 
-### 🎓 Portail Absence
+## Technical skills
 
-<img src="public/projects/portail-absence.png" alt="Attendance Portal project" width="100%" />
+These are technologies explored across my studies and personal projects, distinct from the stack used to build this website.
 
-A portal for managing absence records and making attendance information easier to follow.
+| Domain | Technologies and concepts |
+| :--- | :--- |
+| Programming | C, C++, Java, Python, SQL, JavaScript |
+| Frontend | React, Tailwind CSS, Bootstrap, HTML, CSS |
+| Backend | Django, FastAPI, Symfony, PHP, Node.js |
+| Databases | PostgreSQL, MySQL, MongoDB |
+| Systems & tools | Linux/Unix, Bash, Git, Docker |
+| Security learning | Linux permissions, TCP/IP, HTTPS, authentication, role-based access control |
+| AI projects | PyTorch, retrieval-augmented generation, keyword and semantic search |
 
-**React · Python · PostgreSQL**
+## Portfolio stack
 
----
+<div align="center">
 
-## 🛠️ Technology Stack
+![Next.js](https://img.shields.io/badge/Next.js-16.1.6-000000?style=flat-square&logo=nextdotjs)
+![React](https://img.shields.io/badge/React-19.2.3-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Motion](https://img.shields.io/badge/Framer_Motion-12-0055FF?style=flat-square&logo=framer&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel)
 
-### Frontend
+</div>
 
-<p>
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square&logo=bootstrap&logoColor=white" />
-  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" />
-</p>
+| Layer | Implementation |
+| :--- | :--- |
+| Application | Next.js App Router, React, TypeScript |
+| Styling & UI | Tailwind CSS, Radix UI, Lucide icons |
+| Interaction | Framer Motion, Lenis |
+| Content | Localized JSON and shared portfolio data |
+| Tooling | ESLint, npm, TypeScript |
+| Deployment | Vercel configuration |
 
-### Backend
-
-<p>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white" />
-  <img src="https://img.shields.io/badge/Symfony-000000?style=flat-square&logo=symfony&logoColor=white" />
-</p>
-
-### Databases
-
-<p>
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white" />
-</p>
-
-### Programming & Tools
-
-<p>
-  <img src="https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black" />
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=flat-square" />
-  <img src="https://img.shields.io/badge/SQL-336791?style=flat-square" />
-  <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" />
-</p>
-
----
-
-## 🎓 Journey
-
-```text
-2023
-│
-├── Baccalaureate — Physical Sciences
-│
-├── Joined EMSI
-│   └── Computer Engineering & Networks
-│
-├── Engineering Studies
-│   ├── Programming
-│   ├── Databases
-│   ├── Linux & Systems
-│   ├── Networks
-│   └── Software Development
-│
-├── Software Development Internship
-│   └── IRMA Services
-│
-├── Current Specialization
-│   └── Big Data & Artificial Intelligence
-│
-└── Career Goal
-    └── Software Engineer — Software × Data × AI
-```
-
----
-
-## 🏗️ Portfolio Architecture
+## Architecture
 
 ```text
 adam-moujtahid-portfolio/
-│
-├── app/
-│   ├── [lang]/
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-│
-├── components/
-├── contents/
-│   ├── en.json
-│   ├── tr.json
-│   └── shared.json
-│
-├── dictionaries/
-├── hooks/
-├── lib/
-│
-├── public/
-│   ├── profile/
-│   │   └── adam-moujtahid.jpg
-│   ├── projects/
-│   ├── stack/
-│   └── cv-moujtahid-adam.pdf
-│
+├── app/           # Routes, layouts and global styles
+├── components/    # Reusable UI components
+├── contents/      # Localized and shared portfolio content
+├── dictionaries/  # Localization resources
+├── hooks/         # React hooks
+├── lib/           # Shared utilities
+├── providers/     # Application providers
+├── public/        # Project images and static assets
+├── scripts/       # Project scripts
+├── types/         # TypeScript types
 ├── package.json
 ├── next.config.ts
-├── vercel.json
-└── README.md
+└── vercel.json
 ```
 
-The project separates UI components, localized content, shared data and static assets to keep the portfolio easier to maintain and evolve.
+The repository separates presentation, content and static resources so that projects and profile information can evolve without rewriting the interface.
 
----
+## Getting started
 
-## ⚙️ Local Development
-
-### Requirements
-
-- Node.js
-- npm
-- Git
-
-Clone the repository:
+**Prerequisites:** Node.js 20.9 or newer (a supported LTS version is recommended), npm and Git.
 
 ```bash
 git clone https://github.com/admoujta/adam-moujtahid-portfolio.git
 cd adam-moujtahid-portfolio
-```
-
-Install dependencies:
-
-```bash
 npm ci
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-### Production checks
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-```bash
-npm run lint
-npx tsc --noEmit
-npm run build
-npm start
-```
+### Development commands
 
----
+| Command | Purpose |
+| :--- | :--- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npx tsc --noEmit` | Check TypeScript types |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
 
-## 🌍 Deployment
+### Deployment
 
-The portfolio is configured for **Vercel** deployment using the included `vercel.json` configuration.
+The repository includes a [Vercel configuration](vercel.json). Import the repository into Vercel using the Next.js framework preset. Dependency installation uses `npm ci` and the build uses `npm run build`.
 
-```json
-{
-  "framework": "nextjs",
-  "buildCommand": "npm run build",
-  "installCommand": "npm ci"
-}
-```
+## Engineering journey
 
----
+| Period | Milestone |
+| :--- | :--- |
+| 2023 | Baccalaureate in Physical Sciences |
+| 2023–present | Computer Engineering & Networks at EMSI |
+| Third year | One-month software development internship at IRMA Services |
+| Current | Fourth-year engineering studies; cybersecurity preparation |
+| Career goal | Cybersecurity engineering with strong software and systems foundations |
 
-## 📌 What This Portfolio Represents
+## License
 
-This portfolio is more than a landing page. It documents my progression as an engineering student and my transition from learning individual technologies to understanding how they work together inside complete systems.
-
-```text
-Software Engineering
-        +
-Data Engineering
-        +
-Big Data
-        +
-Artificial Intelligence
-        ↓
-Useful, scalable and intelligent software
-```
+This portfolio is based on an MIT-licensed template. See [LICENSE](LICENSE) for the original copyright and license terms.
 
 ---
-
-## 🤝 Connect With Me
 
 <div align="center">
 
-<a href="https://github.com/admoujta">
-  <img src="https://img.shields.io/badge/GitHub-admoujta-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-</a>
-<a href="https://www.linkedin.com/in/adam-moujtahid-0416b019a">
-  <img src="https://img.shields.io/badge/LinkedIn-Adam_Moujtahid-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-<a href="mailto:moujtahidadam5@gmail.com">
-  <img src="https://img.shields.io/badge/Email-Contact_Me-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-</a>
+**Adam Moujtahid** · Morocco
+
+[GitHub](https://github.com/admoujta) · [LinkedIn](https://www.linkedin.com/in/adam-moujtahid-0416b019a) · [Contact](mailto:moujtahidadam5@gmail.com)
+
+*Build useful software. Understand systems. Learn to secure them.*
 
 </div>
-
----
-
-## 👨‍💻 Author
-
-<div align="center">
-
-<img src="public/profile/adam-moujtahid.jpg" width="220" alt="Adam Moujtahid" />
-
-### Adam Moujtahid
-
-**Computer Engineering & Networks Student — EMSI**  
-**Software Engineering · Big Data · Artificial Intelligence**
-
-📍 Morocco
-
-<br />
-
-> *Turning learning into projects, and projects into engineering experience.*
-
-<br />
-
-⭐ **If you like the project, feel free to star the repository.**
-
-</div>
-
----
-
-## 📄 License
-
-This portfolio is based on an MIT-licensed portfolio template. The original copyright notice is retained in [`LICENSE`](LICENSE).
